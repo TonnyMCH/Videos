@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube TV Launcher</title>
+
+    <link rel="manifest" href="manifest.json">
+
+    <script>
+        window.onload = function () {
+            window.location.href = "https://www.youtube.com/watch?v=uGqhEr152NE&rco=1";
+        };
+    </script>
+</head>
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./service-worker.js');
+}
+</script>
+<body>
+    <h1>Abriendo YouTube...</h1>
+</body>
+</html>

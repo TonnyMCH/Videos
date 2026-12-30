@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat con Audios</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #f4f4f9;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .chat-timeline {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-timeline img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .bloque-audio {
+            background: #ffffff;
+            padding: 12px 14px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #7c8b99;
+            width: 92%;
+            transition: box-shadow 0.2s ease, outline 0.2s ease;
+        }
+
+        .bloque-audio.enviado {
+            background: #dcf8c6;
+            border-left-color: #25d366;
+            align-self: flex-end;
+        }
+
+        .bloque-audio.recibido {
+            background: #ffffff;
+            border-left-color: #7c8b99;
+            align-self: flex-start;
+        }
+
+        .bloque-audio.reproduciendo {
+            outline: 2px solid #25d366;
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.25);
+        }
+
+        .meta-audio {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 6px;
+        }
+
+        .bloque-audio audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="chat-timeline">
+        <img src="tramos/1.jpg" alt="Inicio del chat">
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>Audio 1 · 1-1-22</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/1-1-22/1.ogg" type="audio/ogg">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/2.jpg" alt="Continuación del chat">
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-2-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/3.jpg" alt="Continuación del chat">
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-2-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/4.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/24-2-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/24-2-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/24-2-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/5.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/10-5-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/6.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/10-5-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/7.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/11-5-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+
+            <div class="meta-audio" style="margin-top: 10px;">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/11-5-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/8.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/8-6-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/8-6-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+
+            <div class="meta-audio" style="margin-top: 10px;">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/8-6-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/9.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/9-6-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/9-6-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/9-6-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+            <div class="meta-audio" style="margin-top: 10px;">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/9-6-22/4.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/10.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/11-6-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/11.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/21-6-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/21-6-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/21-6-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/21-6-22/4.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/21-6-22/5.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/21-6-22/6.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/12.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/23-6-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <img src="tramos/13.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/23-6-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <img src="tramos/14.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/23-6-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/23-6-22/4.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/15.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>13:25</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/28-6-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/28-6-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/28-6-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/28-6-22/4.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/28-6-22/5.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/28-6-22/6.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/28-6-22/7.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/16.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/1-7-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/1-7-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/17.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/11-7-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/11-7-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+            <div class="meta-audio" style="margin-top: 10px;">
+                <span>Enviado</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/11-7-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/11-7-22/4.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/18.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/18-7-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/19.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-7-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/20.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>08:54</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-7-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+            <div class="meta-audio" style="margin-top: 10px;">
+                <span>Enviado</span>
+                <span>08:59</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-7-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>09:01</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-7-22/4.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+            <div class="meta-audio" style="margin-top: 10px;">
+                <span>Recibido</span>
+                <span>09:02</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-7-22/5.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>09:02</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-7-22/6.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>09:09</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-7-22/7.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>09:11</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-7-22/8.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+            <div class="meta-audio" style="margin-top: 10px;">
+                <span>Enviado</span>
+                <span>09:11</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-7-22/9.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+            <div class="meta-audio" style="margin-top: 10px;">
+                <span>Enviado</span>
+                <span>09:30</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-7-22/10.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+            <div class="meta-audio" style="margin-top: 10px;">
+                <span>Enviado</span>
+                <span>09:31</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-7-22/11.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>09:42</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-7-22/12.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>11:52</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-7-22/13.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>11:54</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-7-22/14.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/21.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>13:00</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-7-22/15.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/22.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>14:45</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/23-7-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/23.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>14:53</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/23-7-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+            <div class="meta-audio" style="margin-top: 10px;">
+                <span>Enviado</span>
+                <span>15:35</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/23-7-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/24.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>16:59</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/23-7-22/4.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/25.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>12:55</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/24-7-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>17:09</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/24-7-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/26.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>06:51</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/27-7-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/27.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>14:19</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/1-8-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/28.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>19:35</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/3-8-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+            <div class="meta-audio" style="margin-top: 10px;">
+                <span>Enviado</span>
+                <span>21:02</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/3-8-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/29.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>06:10</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/4-8-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/30.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>09:31</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/6-8-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>09:36</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/6-8-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>9:37</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/6-8-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+            <div class="meta-audio" style="margin-top: 10px;">
+                <span>Enviado</span>
+                <span>9:40</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/6-8-22/4.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>9:44</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/6-8-22/5.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>9:45</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/6-8-22/6.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>9:49</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/6-8-22/7.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/31.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>10:13</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/8-8-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>10:17</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/8-8-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>10:18</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/8-8-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>10:21</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/8-8-22/4.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>10:27</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/8-8-22/5.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>11:37</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/8-8-22/6.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>12:32</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/8-8-22/7.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/32.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>12:51</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/8-8-22/8.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>13:37</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/8-8-22/9.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+            <div class="meta-audio" style="margin-top: 10px;">
+                <span>Enviado</span>
+                <span>13:40</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/8-8-22/10.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/33.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>9:23</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/16-8-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/34.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>9:45</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/16-8-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>10:20</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/16-8-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>10:25</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/16-8-22/4.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>10:27</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/16-8-22/5.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>10:50</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/16-8-22/6.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+            <div class="meta-audio" style="margin-top: 10px;">
+                <span>Recibido</span>
+                <span>10:51</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/16-8-22/7.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/35.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>9:04</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/18-8-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>9:12</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/18-8-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>9:16</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/18-8-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>9:32</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/18-8-22/4.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/36.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>9:34</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/20-8-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/37.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>13:20</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/24-8-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>13:39</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/24-8-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>13:42</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/24-8-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/38.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>14:01</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/24-8-22/4.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>14:23</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/24-8-22/5.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/39.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>5:39</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/25-8-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>8:07</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/25-8-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>8:15</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/25-8-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>8:23</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/25-8-22/4.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>8:35</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/25-8-22/5.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/40.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>11:30</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/6-9-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>11:32</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/6-9-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>11:48</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/6-9-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/41.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>10:11</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-9-22/1.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>10:30</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-9-22/2.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>10:41</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-9-22/3.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>10:42</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-9-22/4.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>10:44</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-9-22/5.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+            <div class="meta-audio" style="margin-top: 10px;">
+                <span>Recibido</span>
+                <span>10:45</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-9-22/6.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>10:51</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-9-22/7.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>10:59</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/22-9-22/8.opus" type="audio/ogg; codecs=opus">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/42.jpg" alt="Continuación del chat">
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>18:14</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/25-9-22/1.ogg" type="audio/ogg">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/43.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>9:03</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/29-9-22/1.ogg" type="audio/ogg">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/44.jpg" alt="Continuación del chat">
+        <img src="tramos/45.jpg" alt="Continuación del chat">
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>8:33</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/20-12-22/1.ogg" type="audio/ogg">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio enviado">
+            <div class="meta-audio">
+                <span>Enviado</span>
+                <span>9:09</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/20-12-22/2.ogg" type="audio/ogg">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <div class="bloque-audio recibido">
+            <div class="meta-audio">
+                <span>Recibido</span>
+                <span>9:19</span>
+            </div>
+            <audio controls preload="metadata">
+                <source src="Audios/2022/20-12-22/3.ogg" type="audio/ogg">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+        </div>
+
+        <img src="tramos/46.jpg" alt="Continuación del chat">
+      
+
+
+
+</main>
+
+    <script>
+        function actualizarEstadoBloque(bloque) {
+            if (!bloque) return;
+            const hayAudioActivo = Array.from(bloque.querySelectorAll('audio')).some(function(audio) {
+                return !audio.paused && !audio.ended;
+            });
+            bloque.classList.toggle('reproduciendo', hayAudioActivo);
+        }
+
+        document.addEventListener('play', function(e) {
+            if (e.target.tagName === 'AUDIO') {
+                const audios = document.querySelectorAll('audio');
+                audios.forEach(function(audio) {
+                    if (audio !== e.target) {
+                        audio.pause();
+                    }
+                });
+                document.querySelectorAll('.bloque-audio.reproduciendo').forEach(function(bloque) {
+                    bloque.classList.remove('reproduciendo');
+                });
+                actualizarEstadoBloque(e.target.closest('.bloque-audio'));
+            }
+        }, true);
+
+        document.addEventListener('pause', function(e) {
+            if (e.target.tagName === 'AUDIO') {
+                actualizarEstadoBloque(e.target.closest('.bloque-audio'));
+            }
+        }, true);
+
+        document.addEventListener('ended', function(e) {
+            if (e.target.tagName === 'AUDIO') {
+                actualizarEstadoBloque(e.target.closest('.bloque-audio'));
+            }
+        }, true);
+    </script>
+
+</body>
+</html>
