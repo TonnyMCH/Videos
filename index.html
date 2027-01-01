@@ -3,10 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0f172a">
     <title>Selecciona un Año</title>
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="logo-192.png">
     <style>
         * {
             box-sizing: border-box;
@@ -34,15 +31,6 @@
             max-width: 400px;
             text-align: center;
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-        }
-
-        .logo {
-            width: 84px;
-            height: 84px;
-            object-fit: contain;
-            border-radius: 18px;
-            margin: 0 auto 16px;
-            display: block;
         }
 
         h2 {
@@ -88,7 +76,6 @@
 <body>
 
     <div class="card">
-        <img src="logo-192.png" alt="Logo" class="logo">
         <h2>Selecciona un Año</h2>
         <p>Elige la sección que deseas abrir</p>
 
@@ -100,14 +87,6 @@
             <a href="2026.html" class="btn-anio">2026</a>
         </div>
     </div>
-
-    <script>
-        if ("serviceWorker" in navigator) {
-            window.addEventListener("load", () => {
-                navigator.serviceWorker.register("./sw.js");
-            });
-        }
-    </script>
 
 </body>
 </html>

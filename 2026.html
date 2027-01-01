@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat con Audios</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #f4f4f9;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .chat-timeline {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-timeline img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .bloque-audio {
+            background: #ffffff;
+            padding: 12px 14px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #7c8b99;
+            width: 92%;
+            transition: box-shadow 0.2s ease, outline 0.2s ease;
+        }
+
+        .bloque-audio.enviado {
+            background: #dcf8c6;
+            border-left-color: #25d366;
+            align-self: flex-end;
+        }
+
+        .bloque-audio.recibido {
+            background: #ffffff;
+            border-left-color: #7c8b99;
+            align-self: flex-start;
+        }
+
+        .bloque-audio.reproduciendo {
+            outline: 2px solid #25d366;
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.25);
+        }
+
+        .meta-audio {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 6px;
+        }
+
+        .bloque-audio audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="chat-timeline">
+ 
+            <img src="tramos/114.jpg" alt="continuación del chat">
+            <div class="bloque-audio recibido">
+                <div class="meta-audio">
+                    <span>Recibido</span>
+                    <span>14:36</span>
+                </div>
+                <audio controls preload="metadata">
+                    <source src="Audios/2026/12-01-26/01.ogg" type="audio/ogg; codecs=opus">
+                    Tu navegador no soporta audio HTML5.
+                </audio>
+            </div>
+
+            <div class="bloque-audio enviado">
+                <div class="meta-audio">
+                    <span>Enviado</span>
+                    <span>15:39</span>
+                </div>
+                <audio controls preload="metadata">
+                    <source src="Audios/2026/12-01-26/02.ogg" type="audio/ogg; codecs=opus">
+                    Tu navegador no soporta audio HTML5.
+                </audio>
+            </div>
+
+            <div class="bloque-audio recibido">
+                <div class="meta-audio">
+                    <span>Recibido</span>
+                    <span>15:41</span>
+                </div>
+                <audio controls preload="metadata">
+                    <source src="Audios/2026/12-01-26/03.ogg" type="audio/ogg; codecs=opus">
+                    Tu navegador no soporta audio HTML5.
+                </audio>
+            </div>
+
+            <img src="tramos/115.jpg" alt="continuación del chat">
+            <div class="bloque-audio recibido">
+                <div class="meta-audio">
+                    <span>Recibido</span>
+                    <span>12:56</span>
+                </div>
+                <audio controls preload="metadata">
+                    <source src="Audios/2026/13-01-26/01.ogg" type="audio/ogg; codecs=opus">
+                    Tu navegador no soporta audio HTML5.
+                </audio>
+                </div>
+
+            <div class="bloque-audio enviado">
+                <div class="meta-audio">
+                    <span>Enviado</span>
+                    <span>13:02</span>
+                </div>
+                <audio controls preload="metadata">
+                    <source src="Audios/2026/13-01-26/02.ogg" type="audio/ogg; codecs=opus">
+                    Tu navegador no soporta audio HTML5.
+                </audio>
+                </div>
+
+            <div class="bloque-audio recibido">
+                <div class="meta-audio">
+                    <span>Recibido</span>
+                    <span>13:10</span>
+                </div>
+                <audio controls preload="metadata">
+                    <source src="Audios/2026/13-01-26/03.ogg" type="audio/ogg; codecs=opus">
+                    Tu navegador no soporta audio HTML5.
+                </audio>
+                </div>
+
+            <img src="tramos/116.jpg" alt="continuación del chat">
+            <div class="bloque-audio recibido">
+                <div class="meta-audio">
+                    <span>Recibido</span>
+                    <span>15:43</span>
+                </div>
+                <audio controls preload="metadata">
+                    <source src="Audios/2026/13-01-26/04.ogg" type="audio/ogg; codecs=opus">
+                    Tu navegador no soporta audio HTML5.
+                </audio>
+                </div>
+
+            <img src="tramos/117.jpg" alt="continuación del chat">
+            <div class="bloque-audio recibido">
+                <div class="meta-audio">
+                    <span>Recibido</span>
+                    <span>12:12</span>
+                </div>
+                <audio controls preload="metadata">
+                    <source src="Audios/2026/29-06-26/01.ogg" type="audio/ogg; codecs=opus">
+                    Tu navegador no soporta audio HTML5.
+                </audio>
+                </div>
+
+            <img src="tramos/118.jpg" alt="continuación del chat">
+            <div class="bloque-audio recibido">
+                <div class="meta-audio">
+                    <span>Recibido</span>
+                    <span>12:52</span>
+                </div>
+                <audio controls preload="metadata">
+                    <source src="Audios/2026/08-09-26/01.ogg" type="audio/ogg; codecs=opus">
+                    Tu navegador no soporta audio HTML5.
+                </audio>
+                </div>
+
+            <img src="tramos/119.jpg" alt="continuación del chat">  
+       
+
+
+
+
+
+
+</main>
+
+    <script>
+        function actualizarEstadoBloque(bloque) {
+            if (!bloque) return;
+            const hayAudioActivo = Array.from(bloque.querySelectorAll('audio')).some(function(audio) {
+                return !audio.paused && !audio.ended;
+            });
+            bloque.classList.toggle('reproduciendo', hayAudioActivo);
+        }
+
+        document.addEventListener('play', function(e) {
+            if (e.target.tagName === 'AUDIO') {
+                const audios = document.querySelectorAll('audio');
+                audios.forEach(function(audio) {
+                    if (audio !== e.target) {
+                        audio.pause();
+                    }
+                });
+                document.querySelectorAll('.bloque-audio.reproduciendo').forEach(function(bloque) {
+                    bloque.classList.remove('reproduciendo');
+                });
+                actualizarEstadoBloque(e.target.closest('.bloque-audio'));
+            }
+        }, true);
+
+        document.addEventListener('pause', function(e) {
+            if (e.target.tagName === 'AUDIO') {
+                actualizarEstadoBloque(e.target.closest('.bloque-audio'));
+            }
+        }, true);
+
+        document.addEventListener('ended', function(e) {
+            if (e.target.tagName === 'AUDIO') {
+                actualizarEstadoBloque(e.target.closest('.bloque-audio'));
+            }
+        }, true);
+    </script>
+
+</body>
+</html>
